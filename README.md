@@ -45,9 +45,11 @@
 ```bash
 npm install
 npm run dev      # http://127.0.0.1:5199
-npm run build    # 静态文件出到 dist/
+npm run build    # 静态文件出到 dist/（线上走 /chdl/ 前缀）
 npm run typecheck
 ```
+
+推 `main` 后，GitHub Actions 会把 `dist/` 发到 `gh-pages` 分支，Pages 从那条分支出站。线上是 <https://kms413.github.io/chdl/>。
 
 React 19 + Vite。海报用一套设计尺寸（1080×1350）配一个单位 `--u` 排版：框占满可用空间，`--u` 按 `min(宽/1080, 高/1350)` 推出来，所有字号、色块、卡片都乘这个单位。主题写在 CSS 变量里（`[data-theme="light"]`），导出时读的是计算后的颜色，所以两套主题共用一套画法。图片进来会缩到 480px，没透明通道的转 JPEG，省存储。
 
